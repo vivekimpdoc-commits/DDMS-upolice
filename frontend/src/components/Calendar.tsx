@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, User, Clock, MapPin } from 'lucide-react';
 import { useHierarchy } from '../context/HierarchyContext';
 
 const Calendar = () => {
@@ -59,6 +59,34 @@ const Calendar = () => {
     return day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
   };
 
+  const getPriorityColors = (priority: string = '') => {
+    if (priority.includes('उच्च') || priority.toLowerCase().includes('high')) {
+      return {
+        bg: 'bg-red-50',
+        border: 'border-red-200',
+        text: 'text-red-700',
+        subtext: 'text-red-500',
+        tooltip: 'bg-red-900 border-red-700'
+      };
+    }
+    if (priority.includes('मध्यम') || priority.toLowerCase().includes('medium')) {
+      return {
+        bg: 'bg-amber-50',
+        border: 'border-amber-200',
+        text: 'text-amber-700',
+        subtext: 'text-amber-500',
+        tooltip: 'bg-amber-900 border-amber-700'
+      };
+    }
+    return {
+      bg: 'bg-emerald-50',
+      border: 'border-emerald-200',
+      text: 'text-emerald-700',
+      subtext: 'text-emerald-500',
+      tooltip: 'bg-emerald-900 border-emerald-700'
+    };
+  };
+
   return (
     <div className="flex-1 overflow-y-auto p-6 bg-gray-50 custom-scrollbar flex flex-col h-full">
       {/* Header */}
@@ -68,6 +96,11 @@ const Calendar = () => {
             <CalendarIcon size={24} className="mr-2 text-[#c8a97e]" />
             ड्यूटी कैलेंडर (Duty Schedule)
           </h1>
+          <div className="mt-2 flex gap-4 text-xs font-medium text-gray-500">
+            <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-500"></div> उच्च (High)</span>
+            <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-500"></div> मध्यम (Medium)</span>
+            <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-emerald-500"></div> सामान्य (Low)</span>
+          </div>
         </div>
         <div className="flex items-center space-x-4 bg-white px-4 py-2 rounded-lg border border-gray-200 shadow-sm">
           <button onClick={prevMonth} className="text-gray-400 hover:text-[#1a2942] transition-colors"><ChevronLeft size={20} /></button>
@@ -98,32 +131,42 @@ const Calendar = () => {
             const today = isCurrentMonth && isToday(dayNumber);
             
             return (
-              <div key={i} className={`border-r border-b border-gray-100 p-2 overflow-hidden flex flex-col ${!isCurrentMonth ? 'bg-gray-50/50' : 'bg-white'}`}>
+              <div key={i} className={`border-r border-b border-gray-100 p-2 flex flex-col ${!isCurrentMonth ? 'bg-gray-50/50' : 'bg-white'}`}>
                 <div className="flex justify-between items-start mb-1">
-                  <span className={`text-sm font-semibold w-7 h-7 flex items-center justify-center rounded-full ${!isCurrentMonth ? 'text-gray-400' : today ? 'bg-[#c8a97e] text-white' : 'text-gray-700'}`}>
+                  <span className={`text-sm font-semibold w-7 h-7 flex items-center justify-center rounded-full ${!isCurrentMonth ? 'text-gray-400' : today ? 'bg-[#c8a97e] text-white shadow-md' : 'text-gray-700'}`}>
                     {isCurrentMonth ? dayNumber : ''}
                   </span>
                   {dayDuties.length > 0 && (
-                     <span className="text-[10px] font-bold text-blue-600 bg-blue-100 px-1.5 rounded-full">{dayDuties.length}</span>
+                     <span className="text-[10px] font-bold text-[#1a2942] bg-gray-100 px-1.5 py-0.5 rounded-full border border-gray-200">
+                       {dayDuties.length} Duty
+                     </span>
                   )}
                 </div>
                 
-                <div className="flex-1 space-y-1 mt-1 overflow-y-auto custom-scrollbar pr-1">
-                  {dayDuties.map(duty => (
-                    <div key={duty.id} className="bg-blue-50 border border-blue-100 p-1.5 rounded text-[10px] cursor-pointer hover:bg-blue-100 transition-colors group relative">
-                      <div className="truncate">
-                        <span className="font-bold text-blue-700">{duty.officerName?.split(' ')[0] || "Officer"}</span>
-                        <span className="text-blue-500 ml-1">{duty.title}</span>
+                <div className="flex-1 space-y-1.5 mt-1 overflow-visible relative z-10">
+                  {dayDuties.map(duty => {
+                    const colors = getPriorityColors(duty.priority);
+                    return (
+                      <div key={duty.id} className={`${colors.bg} border ${colors.border} p-1.5 rounded-md text-[10px] cursor-pointer hover:shadow-sm transition-all group relative`}>
+                        <div className="truncate flex items-center gap-1">
+                          <span className={`font-bold ${colors.text}`}>{duty.officerName?.split(' ')[0] || "Officer"}</span>
+                          <span className={`${colors.subtext} truncate`}>{duty.title}</span>
+                        </div>
+                        
+                        {/* Tooltip */}
+                        <div className={`absolute hidden group-hover:block z-50 text-white p-3 rounded-lg shadow-2xl -top-20 left-1/2 transform -translate-x-1/2 w-64 text-xs whitespace-normal border ${colors.tooltip}`}>
+                          <div className="flex items-center gap-2 mb-1 border-b border-white/20 pb-1">
+                            <span className="font-bold text-white text-sm">{duty.title}</span>
+                          </div>
+                          <div className="space-y-1 pt-1">
+                            <p className="flex items-center gap-1.5 text-gray-100"><User size={12} className="opacity-70"/> {duty.officerName}</p>
+                            <p className="flex items-center gap-1.5 text-gray-200"><MapPin size={12} className="opacity-70"/> {duty.address || 'Location Not Specified'}</p>
+                            <p className="flex items-center gap-1.5 text-gray-300"><Clock size={12} className="opacity-70"/> Priority: {duty.priority || 'Normal'}</p>
+                          </div>
+                        </div>
                       </div>
-                      
-                      {/* Tooltip */}
-                      <div className="absolute hidden group-hover:block z-50 bg-gray-900 text-white p-2.5 rounded-lg shadow-xl -top-12 left-1/2 transform -translate-x-1/2 w-56 text-xs whitespace-normal border border-gray-700">
-                        <p className="font-bold text-blue-300">{duty.title}</p>
-                        <p className="text-gray-200 mt-1">{duty.officerName}</p>
-                        <p className="text-gray-400 mt-1 text-[10px]">{duty.address || 'Location Not Specified'}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             );
