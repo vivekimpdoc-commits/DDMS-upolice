@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Officer {
+  id        String   @id @default(uuid())
+  name      String
+  role      String
+  shortCode String
+  status    String   @default("AVAILABLE")
+  duties    Duty[]
+  createdAt DateTime @default(now())
+}
+
+model Duty {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  priority    String
+  points      Int
+  dueDate     String
+  latitude    String?
+  longitude   String?
+  address     String?
+  status      String   @default("ASSIGNED")
+  
+  officerId   String
+  officer     Officer  @relation(fields: [officerId], references: [id])
+  
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-up-dark: #1e293b;
+  --color-up-darker: #0f172a;
+  --color-up-gold: #c8a97e;
+  --color-up-bg: #f8fafc;
+  --color-up-text: #334155;
+  --color-up-border: #e2e8f0;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-up-bg);
+    color: var(--color-up-text);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "DGP HQ": {
+    "Lucknow Zone": {
+        "Lucknow Range": {
+            "Lucknow": [
+                "Aliganj", "Alambagh", "Aminabad", "Ashiyana", "Bazarkhala", "Banthara", 
+                "Bakshi Ka Talab (BKT)", "BBD Thana", "Bijnaur", "BKT Mahila Thana", "Chowk", 
+                "Cantt", "Chinhat", "Dubagga", "Gomti Nagar", "Gudamba", "Gazipur", "Gautam Palli", 
+                "Gosaiganj", "Hassanganj", "Hazratganj", "Hussainganj", "Indira Nagar", "Intaunja", 
+                "Jankipuram", "Qaiserbagh", "Krishna Nagar", "Kakori", "Mahanagar", "Mahila Thana", 
+                "Manak Nagar", "Mohanlalganj", "Mandiyaon", "Malihabad", "Madeyganj", "Mahigawan", 
+                "Mall", "Naka", "Nagram", "Nigohan", "Rahimabad", "Saadatganj", "Sarojni Nagar", 
+                "Sairpur", "Sushant Golf City", "Talkatora", "Thakurganj", "Vikas Nagar", 
+                "Wazeerganj", "Para", "P.G.I.", "Vibhuti Khand"
+            ],
+            "Hardoi": ["Kotwali City", "Sandila", "Shahabad", "Bilgram", "Pihani", "Kachhauna", "Mallawan", "Tadiyawan"],
+            "Sitapur": ["Kotwali Nagar", "Mahmudabad", "Laharpur", "Biswan", "Sidhauli", "Hargaon", "Tambaur"]
+        },
+        "Ayodhya Range": {
+            "Ayodhya": ["Kotwali Ayodhya", "Faizabad City", "Rudauli", "Bikapur", "Gosainganj", "Kumarganj", "Raunahi"],
+            "Barabanki": ["Kotwali Nagar", "Fatehpur", "Haidergarh", "Ramsanehi Ghat", "Safdarganj", "Masauli", "Dariyabad"]
+        }
+    },
+    "Kanpur Zone": {
+        "Kanpur Range": {
+            "Kanpur Nagar": [
+                "Anwarganj", "Armapur", "Babupurwa", "Badshahinaka", "Bajaria", "Barra", 
+                "Beckanganj", "Bidhnu", "Bilhaur", "Bithoor", "Cantt.", "Chakeri", 
+                "Chamanganj", "Chaubepur", "Collectorganj", "Fazalganj", "Ghatampur", 
+                "Govindnagar", "Gwaltoli", "Harbansmohal", "Juhi", "Kakadeo", "Kakwan", 
+                "Kalyanpur", "Kernalganj", "Kidwainagar", "Kohna", "Kotwali", "Mahila Thana", 
+                "Mahrajpur", "Moolganj", "Narwal", "Naubasta", "Nawabganj", "Nazirabad", "Panki"
+            ],
+            "Etawah": ["Kotwali Etawah", "Jaswantnagar", "Bharthana", "Saifai", "Bidhuna", "Chakarnagar", "Ekdil"]
+        },
+        "Jhansi Range": {
+            "Jhansi": ["Kotwali Jhansi", "Babina", "Mauranipur", "Moth", "Garautha", "Raksa", "Baruasagar", "Sipri Bazar"],
+            "Lalitpur": ["Kotwali Lalitpur", "Talbehat", "Mahroni", "Banpur", "Bar", "Jakhaura"]
+        }
+    },
+    "Meerut Zone": {
+        "Meerut Range": {
+            "Meerut": ["Civil Lines", "Nauandi", "Kankerkhera", "Llisagar", "Partapur", "Brahmpuri", "Lisari Gate", "Pallavpuram", "T.P. Nagar"],
+            "Ghaziabad": ["Kavi Nagar", "Indirapuram", "Sahibabad", "Sihani Gate", "Vijay Nagar", "Loni", "Modinagar", "Muradnagar", "Trinica City", "Nandgram"],
+            "Gautam Buddha Nagar (Noida)": [
+                "Sector-20", "Sector-39", "Expressway", "Sector-24", "Sector-58", 
+                "Phase 3", "Sector-49", "Phase 2", "Sector-126", "Kasna", "Knowledge Park", 
+                "Surajpur", "Phase 1", "Dankaur", "Ecotech 1", "Ecotech 3", "Bisrakh", 
+                "Badalpur", "Dadri", "Jarcha", "Jewar", "Rabupura", "Sector-63", 
+                "Sector-142", "Beta-2", "Sector-113"
+            ]
+        },
+        "Saharanpur Range": {
+            "Saharanpur": ["Sadar Bazar", "Kotwali Nagar", "Mandi", "Qutubsher", "Behat", "Nakur", "Deoband", "Gangoh"],
+            "Muzaffarnagar": ["Kotwali Nagar", "Civil Lines", "New Mandi", "Mansurpur", "Khatauli", "Purkazi", "Charthawal"]
+        }
+    }
+  }
+}
